@@ -49,3 +49,12 @@ $("book").onsubmit=e=>{e.preventDefault();
 $("phone").oninput=()=>$("phone").setCustomValidity("");
 addEventListener("scroll",()=>{const h=document.documentElement;$("bar").style.width=scrollY/(h.scrollHeight-h.clientHeight)*100+"%";0},{passive:true});
 show("All");draw();watch();
+
+// mobile dropdown menu
+const nav=document.querySelector("nav"),navbtn=document.createElement("button");
+navbtn.id="navbtn";navbtn.type="button";
+function setNav(open){nav.classList.toggle("open",open);navbtn.textContent=open?"✕":"☰";navbtn.setAttribute("aria-expanded",open);navbtn.setAttribute("aria-label",open?"Close menu":"Open menu")}
+nav.querySelector("b").after(navbtn);setNav(false);
+navbtn.onclick=()=>setNav(!nav.classList.contains("open"));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))setNav(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setNav(false)});
