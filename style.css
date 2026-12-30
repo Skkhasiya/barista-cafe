@@ -80,9 +80,7 @@ nav a {
 nav a:hover{
     color: #f4a62a;
 }
-nav b {
-    margin-right: auto
-}
+
 
 #bar {
     position: absolute;
@@ -1673,5 +1671,11 @@ body .home>img {
     #menu .cartbox {
         position: static;
         max-height: none
+    }
+}
+@media(min-width:480px){
+    nav {
+        gap: 14px;
+        padding: 1rem 3vw;
     }
 }
