@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barista Café, Surat | Coffee, bites and conversations</title>
+<meta name="claude:search" content="Draft one-page café website with smooth scrolling and scroll animations. Visitors filter a coffee menu, change order quantities and prepare a table booking message for WhatsApp. Deep green and mustard with large rounded type.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="icon" href="images/img-8463ff59.svg">
+</head>
+<body>
+<nav><b><img src="images/img-8463ff59.svg" alt="Barista café" width="64" height="64" style="display:block"></b><a href="#home">Home</a><a href="#menu">Menu</a><a href="#food">Food</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><i id="bar"></i></nav>
+<section class="home" id="home"><div class="awning" aria-hidden="true"></div><img src="images/img-7752d103.jpg" alt="Coffee pouring from an espresso machine">
+ <h1>A story in every cup</h1><p>The aroma of fresh coffee, warm bites and long conversations with friends. Your own coffee spot in Surat.</p>
+ <p><a class="btn" href="#menu">Build your order</a> <a class="btn" href="#visit">Book a table</a></p></section>
+<section id="menu"><h2 class="rv">What are you sipping today?</h2><p class="lead">A strong espresso or a chilled cold coffee: pick your mood and build your order.</p><div class="shop"><div><p id="filters" style="margin-bottom:1rem"></p><div class="grid" id="list"></div>
+ <p style="margin-top:.8rem">Sample items and prices.</p>
+ </div><div class="panel cartbox"><h3>Your coffee bill</h3><h4>1. Items</h4><div id="cart"></div><h4>2. Customer</h4><label class="f">Name<input id="cname" placeholder="e.g. Riya Shah" autocomplete="off"></label><label class="f">WhatsApp number<input id="cphone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="off"></label><div id="pay" hidden><h4>3. Payment</h4><label><input type="radio" name="pm" value="Cash" checked> Cash</label> <label><input type="radio" name="pm" value="Online"> Online (UPI)</label><div id="qrbox" hidden><div id="qr"></div><p id="qrnote"></p><a id="upilink" class="btn" hidden>Pay with a UPI app</a></div></div><div class="acts"><p id="msg" role="status"></p><button class="btn" id="billbtn">Send bill to customer</button><button class="btn alt" id="order">Send order to café</button><button class="btn link" id="clear" type="button">Clear and start new bill</button></div></div></div></section>
+<section id="food"><h2 class="rv">Coffee companions</h2><p class="lead">Croissants, desserts and pasta: something tasty with every cup.</p><div class="mosaic"><figure class="rv"><img src="images/img-080cd287.jpg" alt="Coffee and desserts"><figcaption>Coffee and desserts</figcaption></figure><figure class="rv"><img src="images/img-237ccd03.jpg" alt="Coffee and croissant"><figcaption>Coffee and croissant</figcaption></figure><figure class="rv"><img src="images/img-4fad13de.jpg" alt="Layered coffee"><figcaption>Layered coffee</figcaption></figure><figure class="rv"><img src="images/img-8970b057.jpg" alt="Freshly brewed coffee"><figcaption>Freshly brewed coffee</figcaption></figure><figure class="rv"><img src="images/img-0e1ad4f0.jpg" alt="Hot masala chai"><figcaption>Hot masala chai</figcaption></figure><figure class="rv"><img src="images/img-029f2921.jpg" alt="Pasta and garlic bread"><figcaption>Pasta and garlic bread</figcaption></figure><figure class="rv"><img src="images/img-562dbde6.jpg" alt="Coffee with latte art"><figcaption>Latte art coffee</figcaption></figure></div></section>
+<section id="gallery"><h2 class="rv">A glimpse of our café</h2><p class="lead">A corner for you and your conversations. Come in and get comfortable.</p><div class="split"><figure class="rv"><img src="images/img-40bf89ac.jpg" alt="The sunlit corner"><figcaption>The sunlit corner</figcaption></figure><figure class="rv"><img src="images/img-f6ce85bb.jpg" alt="Time with friends"><figcaption>Time with friends</figcaption></figure><figure class="rv"><img src="images/img-4f772ccc.jpg" alt="Coffee at the counter"><figcaption>Coffee at the counter</figcaption></figure><figure class="rv"><img src="images/img-75fd960a.jpg" alt="Coffee counter and stools"><figcaption>Sit back and relax</figcaption></figure></div><p style="margin-top:1.5rem"><a class="btn" href="https://www.instagram.com/baristasurat/" target="_blank" rel="noopener">See us on Instagram</a></p></section>
+<section id="visit"><img class="bg" src="images/img-75fd960a.jpg" alt="">
+ <div class="vinfo rv"><h2>Your table, your time</h2><p>A date, a catch-up or a work meeting: share your name, time and guest count. The rest can wait for coffee.</p>
+  <a class="btn" href="https://www.google.com/maps?q=21.1664252,72.7942375" target="_blank" rel="noopener">Get directions</a></div>
+ <form class="rv booking-card" id="book">
+  <div class="booking-head"><span class="eyebrow">YOUR COFFEE DATE</span><h3>Book a table</h3><p>Fill in your details and send your booking request on WhatsApp.</p></div>
+  <div class="booking-fields">
+   <label>Full name<input id="n" name="name" type="text" placeholder="Your name" autocomplete="name" required></label>
+   <label>Phone number<input id="phone" name="phone" required type="tel" placeholder="+91 98765 43210" autocomplete="tel"></label>
+   <label>Date &amp; time<input id="d" name="datetime" type="datetime-local" required></label>
+   <label>Guests<input id="p" name="guests" type="number" min="1" max="20" placeholder="2" required></label>
+   <label class="full-field">Special request <textarea id="request" name="request" rows="3" placeholder="Birthday, window seat, or anything else..."></textarea></label>
+  </div>
+  <button class="btn booking-submit" type="submit">Send booking request <span aria-hidden="true">↗</span></button>
+  <div id="done" hidden style="text-align:center;margin-top:1rem"><p>Tap Send in WhatsApp. Your booking is confirmed once the café replies.</p><a class="btn" id="remind" target="_blank" rel="noopener">Add a calendar reminder</a></div>
+  <small class="booking-hint">Please wait for the café’s reply to confirm your booking.</small>
+ </form>
+</section>
+
+<footer class="site-footer">
+ <div class="awning" aria-hidden="true"></div>
+ <img src="images/img-8463ff59.svg" alt="Barista café" width="200" height="200" style="margin-bottom:1rem">
+ <p>The coffee may run out, the conversations never do. See you again!</p>
+ <div class="board">
+  <div><h3>☕ Menu card</h3><a href="#home">Home</a><a href="#menu">Coffee and orders</a><a href="#food">Food</a><a href="#gallery">A glimpse of our café</a></div>
+  <div><h3>🪑 Your table</h3><p>Coming with friends?</p><p style="margin-top:1rem"><a class="btn" style="color:#172a24" href="#visit">Book a table</a></p></div>
+  <div><h3>📍 Visit us</h3><p>Surat, Gujarat</p><a href="https://www.google.com/maps?q=21.1664252,72.7942375" target="_blank" rel="noopener">Get directions</a><a href="https://www.instagram.com/baristasurat/" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <p>© 2026 Barista café</p>
+ <p class="note">Draft design. This is not the official Barista website. Some photos are for design purposes only.</p>
+</footer>
+<script src="qrcode.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
