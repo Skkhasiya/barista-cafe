@@ -119,7 +119,13 @@ footer{text-align:center;padding:4rem 5vw 2rem;border-radius:0;border-top:0}
 
 /* Irani-poster layout */
 :root,:root[data-theme=dark]{--bg:#eef0e4;--ink:#172a24;--deep:#123c32;--pop:#f4a62a;--card:#fbfcf5;--line:#172a24;--red:#b83b2a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1d18;--ink:#eef0e4;--card:#152b24;--line:#6f8f81;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) {
+        --bg: #0d1d18;
+        --ink: #eef0e4;
+        --card: #152b24;
+        --line: #6f8f81;
+        color-scheme: dark;
+    }}
 h1,h2,.footer-logo,nav b{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:0}
 h2{line-height:1.15}
 nav{border-bottom:2px solid var(--line);align-items:center}nav b{font-size:1.7rem;color:var(--red)}
