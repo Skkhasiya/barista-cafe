@@ -1,60 +1,192 @@
+/* Barista Café enhancements. Configure the two values below before accepting real orders. */
+const UPI_ID = ""; // Example: cafe@bank — leave blank to keep payment in demo mode.
+const WHATSAPP = ""; // Café number with country code, digits only, e.g. 919876543210.
 
-const UPI_ID=""; // café UPI ID, e.g. name@bank
-const WHATSAPP=""; // number with country code
-const MENU=[["Espresso","Hot",120],["Cappuccino","Hot",170],["Café latte","Hot",190],["Cold coffee","Cold",210],["Americano","Hot",180],["Dessert plate","Food",160],["Croissant","Food",150],["Pasta","Food",260],["Masala chai","Hot",90]];
-const THUMB={"Espresso": "images/img-801f8ebc.jpg", "Cappuccino": "images/img-7fbc5eb8.jpg", "Café latte": "images/img-29258e9c.jpg", "Cold coffee": "images/img-251a5da4.jpg", "Americano": "images/img-89c89286.jpg", "Dessert plate": "images/img-63bcb1c1.jpg", "Croissant": "images/img-a8013d98.jpg", "Pasta": "images/img-2dba51f5.jpg", "Masala chai": "images/img-35a5fb08.jpg"};
-const DESC={"Espresso":"Small cup, bold kick","Cappuccino":"The frothy classic","Café latte":"Light and creamy","Cold coffee":"Chilled and rich","Americano":"Simple and strong","Dessert plate":"For your sweet mood","Croissant":"Flaky, buttery layers","Pasta":"Warm and filling","Masala chai":"With ginger and cardamom"};
-const $=id=>document.getElementById(id),cart={};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
-const watch=()=>document.querySelectorAll(".rv:not(.in)").forEach(x=>io.observe(x));
-function show(c){$("list").innerHTML=MENU.map((m,i)=>c==="All"||m[1]===c?`<div class="item rv"><img src="${THUMB[m[0]]}" alt="${m[0]}"><div><span><b>${m[0]}</b><br><small>${DESC[m[0]]}</small><br>₹${m[2]}</span><button class="btn" data-i="${i}">Add</button></div></div>`:"").join("");
- document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("sel",b.textContent===c));watch()}
-function draw(){let t=0;const rows=Object.entries(cart).map(([i,q])=>{t+=MENU[i][2]*q;return `<div class="row"><span>${MENU[i][0]}</span><span><button class="q" data-i="${i}" data-d="-1" aria-label="Decrease">−</button> ${q} <button class="q" data-i="${i}" data-d="1" aria-label="Increase">+</button></span></div>`});
- $("cart").innerHTML=rows.length?rows.join("")+`<p><b>Total ₹${t}</b></p>`:"<p>Add something from the menu.</p>";$("msg").textContent=""}
-const total=()=>Object.entries(cart).reduce((t,[i,q])=>t+MENU[i][2]*q,0);
-const method=()=>document.querySelector('input[name="pm"]:checked').value;
-function pay(){const t=total();$("pay").hidden=!t;const on=t>0&&method()==="Online";$("qrbox").hidden=!on;if(!on)return;
- const link=UPI_ID?`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Barista&am=${t}&cu=INR`:`DEMO QR - no payment. Total Rs ${t}`;
- const q=qrcode(0,"M");q.addData(link);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});
- $("qrnote").textContent=UPI_ID?`Scan to pay ₹${t}`:`Demo QR (₹${t}). Add a UPI ID to accept real payments.`;
- $("upilink").hidden=!UPI_ID;if(UPI_ID)$("upilink").href=link}
-$("pay").onchange=pay;
-const add=(i,d)=>{cart[i]=(cart[i]||0)+d;if(cart[i]<1)delete cart[i];draw();pay()};
-const send=t=>open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`,"_blank","noopener");
-["All","Hot","Cold","Food"].forEach(c=>{const b=document.createElement("button");b.className="btn";b.style.margin="0 .4rem .4rem 0";b.textContent=c;b.onclick=()=>show(c);$("filters").append(b)});
-$("list").onclick=e=>{if(e.target.dataset.i)add(e.target.dataset.i,1)};
-$("cart").onclick=e=>{if(e.target.dataset.d)add(e.target.dataset.i,+e.target.dataset.d)};
-function bill(){const k=Object.entries(cart),name=$("cname").value.trim();
- if(!k.length){$("msg").textContent="Please add an item first.";return null}
- if(!name){$("msg").textContent="Please enter the customer’s name.";$("cname").focus();return null}
- $("msg").textContent="Tap Send in WhatsApp.";
- return ["*BARISTA CAFÉ, SURAT*",`Naam: ${name}`,`Date: ${new Date().toLocaleString("en-IN")}`,"",...k.map(([i,q])=>`${MENU[i][0]} x ${q} = ₹${MENU[i][2]*q}`),"",`*Total: ₹${total()}*`,`Payment: ${method()}`,"","Thank you! Visit again ☕"].join("\n")}
-$("order").onclick=()=>{const t=bill();if(t)send(t)};
-$("clear").onclick=()=>{for(const k in cart)delete cart[k];$("cname").value=$("cphone").value="";document.querySelector('input[name="pm"]').checked=true;draw();pay()};
-$("billbtn").onclick=()=>{const t=bill();if(!t)return;let n=$("cphone").value.replace(/\D/g,"").replace(/^0/,"");if(n.length===10)n="91"+n;
- if(n.length<11){$("msg").textContent="Please enter a valid customer WhatsApp number.";return}
- open(`https://wa.me/${n}?text=${encodeURIComponent(t)}`,"_blank","noopener")};
-$("book").onsubmit=e=>{e.preventDefault();
- const name=$("n").value.trim(),when=new Date($("d").value),guests=$("p").value,req=$("request").value.trim();
- let n=$("phone").value.replace(/\D/g,"").replace(/^0/,"");if(n.length===10)n="91"+n;
- if(n.length<11){$("phone").setCustomValidity("Please enter a valid WhatsApp number");$("phone").reportValidity();return}
- const at=when.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
- const link=t=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
- const ok=`Hello ${name}, your table at Barista Café is confirmed.\n${at}, ${guests} guests.\nThank you!`;
- const rem=`Reminder: ${name}, your table at Barista Café is booked for ${at}. See you soon! ☕`;
- send([`Table booking request`,`Name: ${name}`,`Date & time: ${at}`,`Guests: ${guests}`,`Phone: ${n}`,req?`Special request: ${req}`:"","",`To confirm: ${link(ok)}`,"",`To send a reminder: ${link(rem)}`].filter((x,i)=>x||i>5).join("\n"));
- const f=d=>d.toISOString().replace(/[-:]|\.\d+/g,"");
- $("remind").href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Barista Café table")}&dates=${f(when)}/${f(new Date(+when+36e5))}&details=${encodeURIComponent(guests+" guests. Please wait for the café’s confirmation.")}`;
- $("done").hidden=false};
-$("phone").oninput=()=>$("phone").setCustomValidity("");
-addEventListener("scroll",()=>{const h=document.documentElement;$("bar").style.width=scrollY/(h.scrollHeight-h.clientHeight)*100+"%";0},{passive:true});
-show("All");draw();watch();
+const MENU = [
+  {name:"Espresso", category:"Hot", price:120, image:"images/img-801f8ebc.jpg", desc:"Small cup, bold kick", badge:"CLASSIC"},
+  {name:"Cappuccino", category:"Hot", price:170, image:"images/img-7fbc5eb8.jpg", desc:"The frothy classic", badge:"POPULAR"},
+  {name:"Café latte", category:"Hot", price:190, image:"images/img-29258e9c.jpg", desc:"Light and creamy"},
+  {name:"Cold coffee", category:"Cold", price:210, image:"images/img-251a5da4.jpg", desc:"Chilled and rich", badge:"FAVOURITE"},
+  {name:"Americano", category:"Hot", price:180, image:"images/img-89c89286.jpg", desc:"Simple and strong"},
+  {name:"Dessert plate", category:"Food", price:160, image:"images/img-63bcb1c1.jpg", desc:"For your sweet mood"},
+  {name:"Croissant", category:"Food", price:150, image:"images/img-a8013d98.jpg", desc:"Flaky, buttery layers", badge:"BAKED FRESH"},
+  {name:"Pasta", category:"Food", price:260, image:"images/img-2dba51f5.jpg", desc:"Warm and filling"},
+  {name:"Masala chai", category:"Hot", price:90, image:"images/img-35a5fb08.jpg", desc:"With ginger and cardamom"}
+];
+const $ = id => document.getElementById(id);
+const cart = new Map();
+let activeFilter = "All";
+let couponApplied = false;
+const COUPON_CODE = "COFFEE10";
+const money = amount => `₹${amount.toLocaleString("en-IN")}`;
+const safe = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
 
-// mobile dropdown menu
-const nav=document.querySelector("nav"),navbtn=document.createElement("button");
-navbtn.id="navbtn";navbtn.type="button";
-function setNav(open){nav.classList.toggle("open",open);navbtn.textContent=open?"✕":"☰";navbtn.setAttribute("aria-expanded",open);navbtn.setAttribute("aria-label",open?"Close menu":"Open menu")}
-nav.querySelector("b").after(navbtn);setNav(false);
-navbtn.onclick=()=>setNav(!nav.classList.contains("open"));
-nav.addEventListener("click",e=>{if(e.target.closest("a"))setNav(false)});
-addEventListener("keydown",e=>{if(e.key==="Escape")setNav(false)});
+function reveal() {
+  const elements = document.querySelectorAll(".rv:not(.in)");
+  if (!("IntersectionObserver" in window)) { elements.forEach(el => el.classList.add("in")); return; }
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add("in"); observer.unobserve(entry.target); }
+  }), {threshold:0.08});
+  elements.forEach(el => observer.observe(el));
+}
+
+function renderFilters() {
+  const categories = ["All", "Hot", "Cold", "Food"];
+  $("filters").innerHTML = categories.map(category =>
+    `<button class="btn ${activeFilter === category ? "sel" : ""}" type="button" data-filter="${category}" aria-pressed="${activeFilter === category}">${category}</button>`
+  ).join("");
+}
+function renderMenu() {
+  const query = ($("menuSearch")?.value || "").trim().toLowerCase();
+  const visible = MENU.map((item,index) => ({...item,index})).filter(item =>
+    (activeFilter === "All" || item.category === activeFilter) &&
+    `${item.name} ${item.category} ${item.desc}`.toLowerCase().includes(query)
+  );
+  $("list").innerHTML = visible.length ? visible.map(item => `
+    <article class="item rv">
+      <img src="${item.image}" alt="${safe(item.name)}" loading="lazy" onerror="this.style.display='none'">
+      <div><div class="item-copy"><b>${safe(item.name)}</b>${item.badge ? `<span class="item-badge">${safe(item.badge)}</span>` : ""}<small>${safe(item.desc)}</small><div class="item-meta"><span class="item-price">${money(item.price)}</span></div></div>
+      <button class="btn" type="button" data-add="${item.index}" aria-label="Add ${safe(item.name)} to order">Add +</button></div>
+    </article>`).join("") : `<p class="empty-menu">No menu items found. Try another search.</p>`;
+  renderFilters(); reveal();
+}
+function totals() {
+  const subtotal = [...cart.entries()].reduce((sum,[index,qty]) => sum + MENU[index].price * qty, 0);
+  const discount = couponApplied ? Math.round(subtotal * 0.10) : 0;
+  return {subtotal, discount, total:subtotal-discount};
+}
+function renderCart() {
+  const rows = [...cart.entries()];
+  const {subtotal,discount,total} = totals();
+  $("cart").innerHTML = rows.length ? rows.map(([index,qty]) => `
+    <div class="row"><span class="cart-line-name">${safe(MENU[index].name)}<small> · ${money(MENU[index].price)}</small></span>
+    <span><button class="q" type="button" data-qty="${index}" data-change="-1" aria-label="Remove one ${safe(MENU[index].name)}">−</button> ${qty} <button class="q" type="button" data-qty="${index}" data-change="1" aria-label="Add one ${safe(MENU[index].name)}">+</button></span></div>`).join("") +
+    `<div class="cart-subtotal"><span>Subtotal</span><b>${money(subtotal)}</b></div>` +
+    (discount ? `<div class="cart-discount"><span>COFFEE10 discount</span><b>−${money(discount)}</b></div>` : "") +
+    `<div class="cart-total"><span>Total</span><b>${money(total)}</b></div>`
+    : `<p>Add something delicious from the menu.</p>`;
+  $("pay").hidden = subtotal === 0;
+  if (subtotal === 0) { couponApplied = false; $("coupon").value = ""; $("couponMsg").textContent = ""; }
+  updatePayment();
+}
+function addItem(index, change=1) {
+  const next = (cart.get(index) || 0) + change;
+  if (next <= 0) cart.delete(index); else cart.set(index,next);
+  renderCart();
+}
+function updatePayment() {
+  const selected = document.querySelector('input[name="pm"]:checked')?.value || "Cash";
+  const showQr = totals().total > 0 && selected === "Online";
+  $("qrbox").hidden = !showQr;
+  if (!showQr) return;
+  if (!UPI_ID) {
+    $("qr").innerHTML = "";
+    $("qrnote").textContent = "Demo only — add the café UPI ID in script.js to create a real payment QR.";
+    $("upilink").hidden = true;
+    return;
+  }
+  if (typeof qrcode !== "function") {
+    $("qrnote").textContent = "QR library is missing. Please upload qrcode.js to the repository.";
+    return;
+  }
+  const link = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Barista%20Cafe&am=${totals().total}&cu=INR`;
+  const qr = qrcode(0,"M"); qr.addData(link); qr.make();
+  $("qr").innerHTML = qr.createSvgTag({cellSize:4,margin:16,scalable:true});
+  $("qrnote").textContent = `Scan to pay ${money(totals().total)}`;
+  $("upilink").href = link; $("upilink").hidden = false;
+}
+function applyCoupon() {
+  const value = ($("coupon").value || "").trim().toUpperCase();
+  const message = $("couponMsg");
+  if (!cart.size) { couponApplied = false; message.className="bad"; message.textContent="Add an item before applying an offer."; return; }
+  if (value !== COUPON_CODE) { couponApplied = false; message.className="bad"; message.textContent="That code is not valid. Try COFFEE10."; renderCart(); return; }
+  if (totals().subtotal < 299) { couponApplied = false; message.className="bad"; message.textContent="COFFEE10 is valid on orders of ₹299 or more."; renderCart(); return; }
+  couponApplied = true; message.className="good"; message.textContent="Offer applied — 10% off your order!"; renderCart();
+}
+function phoneNumber(raw) {
+  let number = String(raw || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (number.length === 10) number = "91" + number;
+  return number;
+}
+function openWhatsApp(number,message) {
+  const phone = phoneNumber(number);
+  if (phone.length < 11) { alert("Please add a valid WhatsApp number including country code."); return; }
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
+}
+function orderMessage() {
+  if (!cart.size) { $("msg").textContent="Please add an item first."; return null; }
+  const name = $("cname").value.trim();
+  if (!name) { $("msg").textContent="Please enter the customer’s name."; $("cname").focus(); return null; }
+  const {subtotal,discount,total} = totals();
+  return ["*BARISTA CAFÉ, SURAT*",`Name: ${name}`,`Date: ${new Date().toLocaleString("en-IN")}`,"",...[...cart.entries()].map(([i,q])=>`${MENU[i].name} x ${q} = ${money(MENU[i].price*q)}`),"",`Subtotal: ${money(subtotal)}`,`Discount: ${money(discount)}`,`*Total: ${money(total)}*`,`Payment: ${document.querySelector('input[name="pm"]:checked')?.value || "Cash"}`,"Thank you! Visit again ☕"].join("\n");
+}
+function sendOrderToCafe() {
+  if (!WHATSAPP) { $("msg").textContent="Set the café WhatsApp number in script.js before sending orders."; return; }
+  const message=orderMessage(); if(message) openWhatsApp(WHATSAPP,message);
+}
+function sendBillToCustomer() {
+  const message=orderMessage(); if(!message) return;
+  const phone=$("cphone").value;
+  if(!phone.trim()){ $("msg").textContent="Enter the customer’s WhatsApp number."; $("cphone").focus(); return; }
+  openWhatsApp(phone,message);
+}
+function resetOrder() {
+  cart.clear(); couponApplied=false; $("cname").value=""; $("cphone").value=""; $("coupon").value="";
+  $("couponMsg").textContent=""; $("msg").textContent="";
+  const cash=document.querySelector('input[name="pm"][value="Cash"]'); if(cash) cash.checked=true;
+  renderCart();
+}
+function setupBooking() {
+  const dateInput=$("d");
+  if(dateInput){ const now=new Date(); now.setMinutes(now.getMinutes()-now.getTimezoneOffset()); dateInput.min=now.toISOString().slice(0,16); }
+  $("book").addEventListener("submit",event=>{
+    event.preventDefault();
+    const name=$("n").value.trim(), when=new Date($("d").value), guests=$("p").value, request=$("request").value.trim(), phone=$("phone").value;
+    if(!Number.isFinite(when.getTime())) { $("d").reportValidity(); return; }
+    const formatted=when.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+    const message=["*TABLE BOOKING REQUEST — BARISTA CAFÉ*",`Name: ${name}`,`Date & time: ${formatted}`,`Guests: ${guests}`,`Phone: ${phone}`,request?`Special request: ${request}`:"","Please reply to confirm this booking."].filter(Boolean).join("\n");
+    if(!WHATSAPP){ alert("Set the café WhatsApp number in script.js to receive booking requests."); return; }
+    openWhatsApp(WHATSAPP,message);
+    const start=when.toISOString().replace(/[-:]|\.\d+/g,"");
+    const end=new Date(when.getTime()+60*60*1000).toISOString().replace(/[-:]|\.\d+/g,"");
+    $("remind").href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Barista Café table request")}&dates=${start}/${end}&details=${encodeURIComponent(guests+" guests. Await café confirmation.")}`;
+    $("done").hidden=false;
+  });
+  $("phone").addEventListener("input",()=>$("phone").setCustomValidity(""));
+}
+function setupGallery() {
+  const lightbox=$("lightbox"), image=$("lightboxImage");
+  document.querySelectorAll("#gallery figure img").forEach(img=>{
+    img.tabIndex=0; img.addEventListener("click",()=>{image.src=img.src;image.alt=img.alt;lightbox.hidden=false;$("lightboxClose").focus();});
+    img.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();img.click();}});
+  });
+  const close=()=>{lightbox.hidden=true;image.src="";};
+  $("lightboxClose").addEventListener("click",close);
+  lightbox.addEventListener("click",event=>{if(event.target===lightbox)close();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+}
+function setupNavigation() {
+  const nav=document.querySelector("nav"), button=document.createElement("button");
+  button.id="navbtn";button.type="button";button.textContent="☰";button.setAttribute("aria-label","Open menu");button.setAttribute("aria-expanded","false");
+  nav.querySelector("b").after(button);
+  button.addEventListener("click",()=>{const open=!nav.classList.contains("open");nav.classList.toggle("open",open);button.textContent=open?"×":"☰";button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close menu":"Open menu");});
+  nav.addEventListener("click",event=>{if(event.target.closest("a")){nav.classList.remove("open");button.textContent="☰";button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Open menu");}});
+}
+function setupScrollProgress() {
+  const update=()=>{const root=document.documentElement, max=root.scrollHeight-root.clientHeight;$("bar").style.width=(max>0?window.scrollY/max*100:0)+"%";};
+  window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
+}
+
+$("filters").addEventListener("click",event=>{const button=event.target.closest("[data-filter]");if(button){activeFilter=button.dataset.filter;renderMenu();}});
+$("list").addEventListener("click",event=>{const button=event.target.closest("[data-add]");if(button)addItem(Number(button.dataset.add),1);});
+$("menuSearch").addEventListener("input",renderMenu);
+$("cart").addEventListener("click",event=>{const button=event.target.closest("[data-qty]");if(button)addItem(Number(button.dataset.qty),Number(button.dataset.change));});
+$("applyCoupon").addEventListener("click",applyCoupon);
+$("coupon").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();applyCoupon();}});
+$("pay").addEventListener("change",updatePayment);
+$("billbtn").addEventListener("click",sendBillToCustomer);
+$("order").addEventListener("click",sendOrderToCafe);
+$("clear").addEventListener("click",resetOrder);
+document.querySelectorAll(".offer-use").forEach(button=>button.addEventListener("click",()=>{$("coupon").value=button.dataset.code;document.querySelector("#menu").scrollIntoView({behavior:"smooth"});setTimeout(applyCoupon,350);}));
+$("year").textContent=new Date().getFullYear();
+renderMenu();renderCart();setupBooking();setupGallery();setupNavigation();setupScrollProgress();reveal();
