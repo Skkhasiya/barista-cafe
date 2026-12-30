@@ -1,6 +1,12 @@
 
 :root{--bg:#f8f1e4;--ink:#2a1a0f;--deep:#4a2c1a;--pop:#d9a441;--card:#fff;--line:#e3d3b8;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17100b;--ink:#f4e8d6;--deep:#5a3822;--card:#251a12;--line:#4d3826;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) {
+        --bg: #0d1d18;
+        --ink: #eef0e4;
+        --card: #152b24;
+        --line: #6f8f81;
+        color-scheme: dark;
+    }}
 :root[data-theme=dark]{--bg:#17100b;--ink:#f4e8d6;--deep:#5a3822;--card:#251a12;--line:#4d3826;color-scheme:dark}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:4rem}
 body{background:var(--bg);color:var(--ink);font:500 17px/1.5 "Bricolage Grotesque",sans-serif;overflow-x:hidden}
