@@ -11,15 +11,34 @@
 <link rel="icon" href="images/img-8463ff59.svg">
 </head>
 <body>
-<nav><b><img src="images/img-8463ff59.svg" alt="Barista café" width="64" height="64" style="display:block"></b><a href="#home">Home</a><a href="#menu">Menu</a><a href="#food">Food</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><i id="bar"></i></nav>
+<nav><b><img src="images/img-8463ff59.svg" alt="Barista café" width="64" height="64" style="display:block"></b><a href="#home">Home</a><a href="#menu">Menu</a><a href="#food">Food</a><a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a><i id="bar"></i></nav>
 <section class="home" id="home"><div class="awning" aria-hidden="true"></div><img src="images/img-7752d103.jpg" alt="Coffee pouring from an espresso machine">
  <h1>A story in every cup</h1><p>The aroma of fresh coffee, warm bites and long conversations with friends. Your own coffee spot in Surat.</p>
  <p><a class="btn" href="#menu">Build your order</a> <a class="btn" href="#visit">Book a table</a></p></section>
-<section id="menu"><h2 class="rv">What are you sipping today?</h2><p class="lead">A strong espresso or a chilled cold coffee: pick your mood and build your order.</p><div class="shop"><div><p id="filters" style="margin-bottom:1rem"></p><div class="grid" id="list"></div>
+<section id="menu"><h2 class="rv">What are you sipping today?</h2><p class="lead">A strong espresso or a chilled cold coffee: pick your mood and build your order.</p><div class="shop"><div><div class="menu-tools"><label class="search-label" for="menuSearch">Find your favourite <input id="menuSearch" type="search" placeholder="Search coffee, chai, pasta..."></label><p id="filters" class="filters" aria-label="Filter menu"></p></div><div class="grid" id="list" aria-live="polite"></div>
  <p style="margin-top:.8rem">Sample items and prices.</p>
- </div><div class="panel cartbox"><h3>Your coffee bill</h3><h4>1. Items</h4><div id="cart"></div><h4>2. Customer</h4><label class="f">Name<input id="cname" placeholder="e.g. Riya Shah" autocomplete="off"></label><label class="f">WhatsApp number<input id="cphone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="off"></label><div id="pay" hidden><h4>3. Payment</h4><label><input type="radio" name="pm" value="Cash" checked> Cash</label> <label><input type="radio" name="pm" value="Online"> Online (UPI)</label><div id="qrbox" hidden><div id="qr"></div><p id="qrnote"></p><a id="upilink" class="btn" hidden>Pay with a UPI app</a></div></div><div class="acts"><p id="msg" role="status"></p><button class="btn" id="billbtn">Send bill to customer</button><button class="btn alt" id="order">Send order to café</button><button class="btn link" id="clear" type="button">Clear and start new bill</button></div></div></div></section>
+ </div><div class="panel cartbox"><h3>Your coffee bill</h3><h4>1. Items</h4><div id="cart"></div><div class="coupon-box"><label class="f" for="coupon">Offer code<input id="coupon" placeholder="Try COFFEE10" autocomplete="off"></label><button class="btn alt" id="applyCoupon" type="button">Apply offer</button><p id="couponMsg" role="status"></p></div><h4>2. Customer</h4><label class="f">Name<input id="cname" placeholder="e.g. Riya Shah" autocomplete="off"></label><label class="f">WhatsApp number<input id="cphone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="off"></label><div id="pay" hidden><h4>3. Payment</h4><label><input type="radio" name="pm" value="Cash" checked> Cash</label> <label><input type="radio" name="pm" value="Online"> Online (UPI)</label><div id="qrbox" hidden><div id="qr"></div><p id="qrnote"></p><a id="upilink" class="btn" hidden>Pay with a UPI app</a></div></div><div class="acts"><p id="msg" role="status"></p><button class="btn" id="billbtn">Send bill to customer</button><button class="btn alt" id="order">Send order to café</button><button class="btn link" id="clear" type="button">Clear and start new bill</button></div></div></div></section>
+<section id="offers" class="offers-section">
+ <div class="offers-heading"><span class="eyebrow">A LITTLE EXTRA JOY</span><h2 class="rv">Good coffee. Better offers.</h2><p class="lead">A little treat to make your café moment even sweeter.</p></div>
+ <div class="offer-grid">
+  <article class="offer-card rv"><span class="offer-tag">POPULAR</span><p class="offer-kicker">YOUR FIRST TREAT</p><h3>10% off</h3><p>Enjoy a little saving on your order above ₹299.</p><button class="btn offer-use" data-code="COFFEE10" type="button">Use COFFEE10</button></article>
+  <article class="offer-card offer-card-dark rv"><span class="offer-tag">COFFEE TIME</span><p class="offer-kicker">SOMETHING TO SHARE</p><h3>Sweet pairing</h3><p>Pair your favourite coffee with a croissant or dessert.</p><a class="btn" href="#menu">Explore the menu</a></article>
+  <article class="offer-card rv"><span class="offer-tag">FRIENDS &amp; CHATS</span><p class="offer-kicker">MAKE IT A MEET-UP</p><h3>More cups, more joy</h3><p>Bring your people and find a new favourite together.</p><a class="btn" href="#visit">Book a table</a></article>
+ </div>
+ <p class="offer-disclaimer">Offers shown are sample promotions for this demo website. Confirm actual terms with the café.</p>
+</section>
 <section id="food"><h2 class="rv">Coffee companions</h2><p class="lead">Croissants, desserts and pasta: something tasty with every cup.</p><div class="mosaic"><figure class="rv"><img src="images/img-080cd287.jpg" alt="Coffee and desserts"><figcaption>Coffee and desserts</figcaption></figure><figure class="rv"><img src="images/img-237ccd03.jpg" alt="Coffee and croissant"><figcaption>Coffee and croissant</figcaption></figure><figure class="rv"><img src="images/img-4fad13de.jpg" alt="Layered coffee"><figcaption>Layered coffee</figcaption></figure><figure class="rv"><img src="images/img-8970b057.jpg" alt="Freshly brewed coffee"><figcaption>Freshly brewed coffee</figcaption></figure><figure class="rv"><img src="images/img-0e1ad4f0.jpg" alt="Hot masala chai"><figcaption>Hot masala chai</figcaption></figure><figure class="rv"><img src="images/img-029f2921.jpg" alt="Pasta and garlic bread"><figcaption>Pasta and garlic bread</figcaption></figure><figure class="rv"><img src="images/img-562dbde6.jpg" alt="Coffee with latte art"><figcaption>Latte art coffee</figcaption></figure></div></section>
 <section id="gallery"><h2 class="rv">A glimpse of our café</h2><p class="lead">A corner for you and your conversations. Come in and get comfortable.</p><div class="split"><figure class="rv"><img src="images/img-40bf89ac.jpg" alt="The sunlit corner"><figcaption>The sunlit corner</figcaption></figure><figure class="rv"><img src="images/img-f6ce85bb.jpg" alt="Time with friends"><figcaption>Time with friends</figcaption></figure><figure class="rv"><img src="images/img-4f772ccc.jpg" alt="Coffee at the counter"><figcaption>Coffee at the counter</figcaption></figure><figure class="rv"><img src="images/img-75fd960a.jpg" alt="Coffee counter and stools"><figcaption>Sit back and relax</figcaption></figure></div><p style="margin-top:1.5rem"><a class="btn" href="https://www.instagram.com/baristasurat/" target="_blank" rel="noopener">See us on Instagram</a></p></section>
+<section id="reviews" class="reviews-section">
+ <span class="eyebrow">KIND WORDS</span><h2 class="rv">A little love from our guests</h2>
+ <p class="lead">Good coffee is even better when shared. Here are a few sample guest notes.</p>
+ <div class="review-grid">
+  <article class="review-card rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“A lovely place to slow down, enjoy a coffee and catch up with friends.”</blockquote><p class="review-by">— Café guest</p></article>
+  <article class="review-card rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Loved the cosy vibe and the coffee. The menu has something for every mood.”</blockquote><p class="review-by">— Café guest</p></article>
+  <article class="review-card rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“A sweet little spot for a relaxed meet-up and a tasty bite.”</blockquote><p class="review-by">— Café guest</p></article>
+ </div>
+ <p class="review-disclaimer">These are placeholder testimonials. Replace them with genuine customer reviews before publishing.</p>
+</section>
 <section id="visit"><img class="bg" src="images/img-75fd960a.jpg" alt="">
  <div class="vinfo rv"><h2>Your table, your time</h2><p>A date, a catch-up or a work meeting: share your name, time and guest count. The rest can wait for coffee.</p>
   <a class="btn" href="https://www.google.com/maps?q=21.1664252,72.7942375" target="_blank" rel="noopener">Get directions</a></div>
@@ -38,18 +57,44 @@
  </form>
 </section>
 
-<footer class="site-footer">
- <div class="awning" aria-hidden="true"></div>
- <img src="images/img-8463ff59.svg" alt="Barista café" width="200" height="200" style="margin-bottom:1rem">
- <p>The coffee may run out, the conversations never do. See you again!</p>
- <div class="board">
-  <div><h3>☕ Menu card</h3><a href="#home">Home</a><a href="#menu">Coffee and orders</a><a href="#food">Food</a><a href="#gallery">A glimpse of our café</a></div>
-  <div><h3>🪑 Your table</h3><p>Coming with friends?</p><p style="margin-top:1rem"><a class="btn" style="color:#172a24" href="#visit">Book a table</a></p></div>
-  <div><h3>📍 Visit us</h3><p>Surat, Gujarat</p><a href="https://www.google.com/maps?q=21.1664252,72.7942375" target="_blank" rel="noopener">Get directions</a><a href="https://www.instagram.com/baristasurat/" target="_blank" rel="noopener">Instagram</a></div>
+<footer class="site-footer modern-footer" id="footer">
+ <div class="footer-topline" aria-hidden="true"></div>
+ <div class="footer-inner">
+  <div class="footer-brand">
+   <a class="footer-logo-link" href="#home" aria-label="Barista Café home">
+    <img src="images/img-8463ff59.svg" alt="Barista Café logo" width="76" height="76">
+    <span>barista<span class="footer-brand-dot">.</span></span>
+   </a>
+   <p class="footer-about">Good coffee, fresh bites and conversations that make every visit special. Your cosy coffee corner in Surat.</p>
+   <div class="footer-socials" aria-label="Social media links">
+    <a href="https://www.instagram.com/baristasurat/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+    <a href="https://www.google.com/maps?q=21.1664252,72.7942375" target="_blank" rel="noopener" aria-label="Find us on Google Maps">↗</a>
+   </div>
+  </div>
+  <div class="footer-column">
+   <h3>Explore</h3>
+   <a href="#home">Home</a><a href="#menu">Our menu</a><a href="#food">Food &amp; bites</a><a href="#offers">Special offers</a><a href="#gallery">Gallery</a><a href="#reviews">Guest reviews</a>
+  </div>
+  <div class="footer-column">
+   <h3>Visit café</h3>
+   <p>Surat, Gujarat, India</p>
+   <a href="https://www.google.com/maps?q=21.1664252,72.7942375" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+   <a href="https://www.instagram.com/baristasurat/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="footer-cta">
+   <span class="footer-kicker">YOUR COFFEE MOMENT</span>
+   <h3>Make today<br> a little warmer.</h3>
+   <p>Bring your favourite people. We’ll save you a table.</p>
+   <a class="footer-book-btn" href="#visit">Book a table <span aria-hidden="true">↗</span></a>
+  </div>
  </div>
- <p>© 2026 Barista café</p>
- <p class="note">Draft design. This is not the official Barista website. Some photos are for design purposes only.</p>
+ <div class="footer-bottom">
+  <p>© <span id="year">2026</span> Barista Café. All rights reserved.</p>
+  <a href="#home">Back to top ↑</a>
+  <p class="footer-demo-note">Demo website · Replace sample details before publishing</p>
+ </div>
 </footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery image"><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button><img id="lightboxImage" alt=""></div>
 <script src="qrcode.js"></script>
 <script src="script.js"></script>
 </body>
